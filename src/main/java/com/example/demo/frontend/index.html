@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <title>AI Resume Optimizer</title>
+  </head>
+  <body>
+    <h2>Resume Optimizer</h2>
+    <textarea id="resume" placeholder="Paste Resume"></textarea><br />
+    <textarea id="jd" placeholder="Paste Job Description"></textarea><br />
+    <button onclick="optimize()">Optimize</button>
+
+    <pre id="output"></pre>
+
+    <script>
+      function optimize() {
+        fetch("http://localhost:8080/api/resume/optimize", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            resumeText: document.getElementById("resume").value,
+            jobDescription: document.getElementById("jd").value,
+          }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            document.getElementById("output").innerText =
+              "ATS Score: " +
+              data.atsScore +
+              "\n\n" +
+              data.optimizedBullets.join("\n");
+          });
+      }
+    </script>
+  </body>
+</html>
